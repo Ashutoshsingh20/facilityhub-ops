@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FacilityHub Ops</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header>
+      <div class="logo">FacilityHub<span>Ops</span></div>
+      <p>Integrated maintenance, energy, and ticketing cockpit for facility teams.</p>
+      <div id="health" class="pill">checking...</div>
+    </header>
+
+    <section class="dashboard" id="dashboard"></section>
+
+    <section class="cards">
+      <article class="card">
+        <div class="card__head">
+          <h2>Assets</h2>
+          <button class="ghost" id="refresh-assets">Refresh</button>
+        </div>
+        <ul id="asset-list" class="list"></ul>
+        <form id="asset-form" class="form">
+          <h3>Add Asset</h3>
+          <div class="grid-2">
+            <input name="name" placeholder="Name" required />
+            <input name="type" placeholder="Type (HVAC, Power)" required />
+          </div>
+          <div class="grid-2">
+            <input name="location" placeholder="Location" required />
+            <select name="status">
+              <option value="operational">Operational</option>
+              <option value="standby">Standby</option>
+              <option value="maintenance">Maintenance</option>
+            </select>
+          </div>
+          <button type="submit">Save Asset</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <div class="card__head">
+          <h2>Tickets</h2>
+          <button class="ghost" id="refresh-tickets">Refresh</button>
+        </div>
+        <ul id="ticket-list" class="list"></ul>
+        <form id="ticket-form" class="form">
+          <h3>Log Ticket</h3>
+          <input name="title" placeholder="Issue title" required />
+          <input name="location" placeholder="Location" required />
+          <div class="grid-2">
+            <select name="severity">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+            <input name="assetId" placeholder="Asset ID (optional)" />
+          </div>
+          <textarea name="notes" placeholder="Notes"></textarea>
+          <button type="submit">Create Ticket</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <div class="card__head">
+          <h2>Energy</h2>
+          <button class="ghost" id="refresh-energy">Refresh</button>
+        </div>
+        <ul id="energy-list" class="list"></ul>
+        <form id="energy-form" class="form">
+          <h3>Log kWh</h3>
+          <div class="grid-2">
+            <input name="site" placeholder="Site (e.g., Tower A)" required />
+            <input name="kwh" type="number" step="0.1" placeholder="kWh" required />
+          </div>
+          <button type="submit">Log Usage</button>
+        </form>
+      </article>
+    </section>
+  </div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
